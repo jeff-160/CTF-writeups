@@ -263,7 +263,7 @@ Since the chall description explicitly states that the flag consists of only hex
 
 I wrote this solve script that injects an `<object>` for each candidate in our charset, then sends the entire payload to `/report` for the admin bot to visit.  
 
-Since the admin bot only gives the page half a second to load which results in some of the `<img>` tags failing to load, I spun up a Flask server that would keep track of each character ping over multiple submissions. Once our server has exfiltrated `15` characters, we can conclude that the missing character is the correct one at the current index position.  
+Since the admin bot only gives the page half a second to load which results in some of the `<img>` tags failing to load, I spun up a Flask server that would keep track of each character ping over multiple submissions, and publicly hosted it with [Bore](https://github.com/ekzhang/bore). Once our server has exfiltrated `15` characters, we can conclude that the missing character is the correct one at the current index position.  
 
 I was too lazy to figure out a way to automate this, so solving with these scripts will require manually updating the known prefix and caught characters before each payload submission.  
 
