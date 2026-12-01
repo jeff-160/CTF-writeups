@@ -1,0 +1,15 @@
+services:
+  bot:
+    build:
+      context: ./bot
+      dockerfile: Dockerfile
+    container_name: bot
+    restart: unless-stopped
+  server:
+    build:
+      context: ./server
+      dockerfile: app/Dockerfile
+    container_name: server
+    ports:
+      - "8000:3000"
+    restart: unless-stopped

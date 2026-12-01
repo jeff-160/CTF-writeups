@@ -1,0 +1,41 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Chat</title>
+</head>
+<body>
+<h1>Very Secure Chat Service!</h1>
+<h2>Your message won't be saved on the database</h2>
+<br />
+Your ID: <span id="sender"></span><br />
+Receiver ID: <input type="text" id="receiver"><br />
+Message<br /><textarea id="message"></textarea><br />
+<button onclick="send()">Send</button>
+<hr />
+<h2>Received Messages</h2>
+<div id="messages"></div>
+
+<script>
+    const ws = new WebSocket(`ws://${location.host}/`);
+
+    ws.onmessage = (event) => {
+        const data = JSON.parse(event.data);
+        if (data.type === 'login') {
+            document.getElementById('sender').textContent = data.data;
+        } else if (data.type === 'receive') {
+            const messageElement = document.createElement('div');
+            messageElement.textContent = `${data.sender} -> You: ${data.data}`;
+            document.getElementById('messages').appendChild(messageElement);
+        }
+    }
+
+    const send = async () => {
+        const receiverId = document.getElementById('receiver').value;
+        const message = document.getElementById('message').value;
+
+        ws.send(JSON.stringify({ type: 'send', target: receiverId, data: message }));
+    }
+</script>
+</body>
+</html>
