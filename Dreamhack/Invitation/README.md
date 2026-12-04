@@ -1,8 +1,8 @@
 ## Invitation  
 
-This challenge involves a Spring Boot web application.  
-
 <img src="images/chall.png" width=600>
+
+This challenge involves a Spring Boot web application.  
 
 The free chall hint gives us a big clue about the intended solve path.  
 
