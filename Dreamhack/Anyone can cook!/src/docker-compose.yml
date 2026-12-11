@@ -1,0 +1,24 @@
+services:
+  app:
+    build: ./deploy/app
+    container_name: app
+    environment:
+    - ADMIN_USERNAME=admin
+    - ADMIN_PASSWORD=fake_admin_password
+    - JWT_SECRET=fake_jwt_secret
+    ports:
+      - "3000:3000"
+
+  bot:
+    build: ./deploy/bot
+    container_name: bot
+    environment:
+      - TARGET_ORIGIN=http://app:3000
+      - PUPPETEER_PRODUCT=firefox
+      - PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
+      - ADMIN_USERNAME=admin
+      - ADMIN_PASSWORD=fake_admin_password
+    ports:
+      - "4000:4000"
+    depends_on:
+      - app

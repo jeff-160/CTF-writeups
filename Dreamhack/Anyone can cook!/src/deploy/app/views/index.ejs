@@ -1,0 +1,44 @@
+<p>This is a simple recipe management system. Please use the top menu.</p>
+
+<% if (typeof profile !== 'undefined') { %>
+  <h2>@<%= profile.username %>'s Recipes</h2>
+  <ul id="recipe-list"></ul>
+
+  <script>
+  window.onload = async () => {
+    const userId = <%- JSON.stringify(profile.userId) %>;
+    const ul = document.getElementById('recipe-list');
+    try {
+      const params = new URLSearchParams(location.search);
+      const id = params.get('id');
+      const resp = await fetch('/api/recipes/user/' + id);
+      let rows = await resp.json();
+      if (!Array.isArray(rows)) {
+        rows = [rows];
+      }
+      if (rows.length === 0) {
+        ul.textContent = 'No recipes found.';
+        return;
+      }
+      ul.innerHTML = '';
+      for (const row of rows) {
+        const li = document.createElement('li');
+
+        const a = document.createElement('a');
+        a.href = `/recipe?id=${encodeURIComponent(row.id)}`;
+        a.innerHTML = row.name;
+
+        const span = document.createElement('span');
+        span.innerHTML = ` - ${row.date}`;
+
+        li.appendChild(a);
+        li.appendChild(span);
+        ul.appendChild(li);
+      }
+    } catch (e) {
+      ul.textContent = 'Network Error';
+      console.error(e);
+    }
+  };
+  </script>
+<% } %>

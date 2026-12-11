@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title><%= title || 'Recipes' %></title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>🍳 Recipes</h1>
+      <nav>
+        <a href="/">Home</a> |
+        <a href="/recipes">Recipes</a> |
+        <% if (currentUser) { %>
+          <a href="/recipe/upload">Upload</a> |
+          <a href="/logout">Logout (<%= currentUser.username %>)</a>
+        <% } else { %>
+          <a href="/login">Login</a>
+        <% } %>
+      </nav>
+      <hr />
+    </header>
+    <main>
+      <%- body %>
+    </main>
+  </body>
+</html>

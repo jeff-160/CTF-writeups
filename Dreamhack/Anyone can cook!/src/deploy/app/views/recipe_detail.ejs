@@ -1,0 +1,33 @@
+<div id="view"></div>
+<script nonce="<%= cspNonce %>">
+const me = <%- JSON.stringify(currentUser || null) %>;
+let deleteButtonForm = "";
+(async function(){
+  const params = new URLSearchParams(location.search);
+  const id = params.get('id');
+  if (!id) {
+    document.getElementById('view').textContent = 'No id';
+    return;
+  }
+  const r = await (await fetch('/api/recipe/' + id)).json();
+  if (r.error) return document.getElementById('view').textContent = r.error;
+  
+  if (me && (me.id === r.user_id || me.is_admin)){
+    deleteButtonForm = `<form method="get" action="/api/recipe/delete">
+      <input type="hidden" name="id" value="${r.id}">
+      <input type="hidden" name="token" value="${me.token}">
+      <button type="submit">Delete</button>
+    </form>`;
+  }
+
+  const container = document.getElementById('view');
+  container.innerHTML = `
+    <h2>${r.name}</h2>
+    <p>Author: <a href="/user?id=${r.author_id}">@${r.author}</a> | Date: ${r.date}</p>
+    <h3>Ingredients</h3>
+    <pre>${r.ingredients}</pre>
+    ${deleteButtonForm}
+    <h3>Instructions</h3>
+    <pre>${r.steps}</pre>`;
+})();
+</script>
