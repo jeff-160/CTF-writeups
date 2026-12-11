@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secret Message</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='create.css') }}">
+</head>
+<body>
+    <div class="container">
+        <pre class="ascii-art">
+            ⣿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⣟
+            ⣾⡧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+            ⣿⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+            ⣿⡖⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+            ⣿⣓⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+            ⣿⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣿⠿⣿⣿⣶⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+            ⣿⡖⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢾⣿⠀⠹⣾⣽⣻⣷⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⣤⣶⣶⣤⠀⠀⠀⠀⠀⠀
+            ⣿⣓⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢿⡿⠀⠀⢻⣞⣷⡽⣿⣦⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣤⣾⢿⣟⣯⠷⠛⣿⡃⠀⠀⠀⠀⠀
+            ⣿⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢿⣇⠀⠀⠈⣿⡷⣻⡷⣻⡷⣿⢿⡿⣶⣶⣦⣤⣠⣼⣿⣟⣽⢯⣿⠋⠀⢰⣿⡇⠀⠀⠀⠀⠀
+            ⣿⡖⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢿⣿⠀⢀⣤⣿⡿⣽⣻⣽⣻⡽⣯⣟⣟⣾⣽⣻⢯⡿⣮⣯⣻⡿⠁⠀⠀⣼⣿⠀⠀⠀⠀⠀⠀
+            ⣿⣓⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢿⣿⢀⣿⣯⢿⣞⣿⡵⣿⡵⣿⣳⣯⣟⣾⣳⣟⣯⣟⡷⣯⣿⣁⠀⠀⢰⣿⠇⠀⠀⠀⠀⠀⠀
+            ⣿⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢹⣿⡿⣿⣝⡿⠾⠷⢿⣳⣟⡿⣺⣗⡿⣺⣗⢿⡮⣿⡽⣾⢽⣿⡄⠀⣾⡟⠀⠀⠀⠀⠀⠀⠀
+            ⣿⡖⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢾⣟⣾⠟⢉⢀⣔⣤⣀⠌⢻⣟⣿⣺⣟⣽⡯⠟⠟⠷⠿⣽⣻⢾⣿⣸⡿⠁⠀⠀⠀⠀⠀⠀⠀
+            ⣿⣓⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢐⣿⣯⢿⡅⢠⣿⣿⣿⣿⣧⡀⣿⣷⡻⣾⠏⣠⣦⣦⣴⡀⢈⠻⣿⣞⣿⠃⠀⠀⠀⠀⠀⠀⠀⠀
+            ⣿⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣔⣿⣽⡿⣆⠘⣿⣿⣿⣻⡿⢠⣿⢷⣻⣿⢰⣿⣿⣿⣿⣷⠀⡘⣿⣞⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀
+            ⣿⡖⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠚⢻⡄⢿⣿⣶⣬⣭⣩⣭⣴⣿⡿⠿⣽⢿⣌⢿⣿⣿⣻⠋⠠⣸⣿⡽⣯⠀⠀⠀⠀⠀⠀⠀⠀⠀
+            ⣿⣓⠀⠀⢀⡀⠀⠀⠀⠀⠀⠀⠀⣠⣶⣾⣧⣸⣿⢾⣯⣟⣿⣫⣿⢞⣿⢾⣟⣟⡿⣷⣦⣵⣦⣶⣿⢿⣯⣿⡧⠄⠀⠀⠀⠀⠀⠀⠀⠀
+            ⣿⣇⠀⠀⠈⡉⠛⠓⠶⠦⣤⣄⣾⢿⣽⡏⠁⠀⠀⠹⣾⣷⣽⣳⣟⣯⢿⡽⣯⣾⡻⡷⣯⢿⣽⣳⣟⡿⠊⠈⠑⠀⠀⠀⠀⠀⠀⠀⠀⠀
+            ⣿⡖⠀⠀⠀⠄⡡⢈⠐⠄⡠⠀⣿⣻⢾⣧⠀⠀⠀⢠⣿⣇⠉⠛⠺⠯⠿⢽⣷⣯⣿⣿⣽⡷⣿⢯⣿⣤⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+            ⣿⣓⠀⠀⠀⢂⠐⠄⠨⡀⠔⢠⡼⠿⣟⣾⡀⣀⡴⣯⠀⠉⠳⣤⡀⠀⣀⢀⣠⡾⠓⠋⠙⣿⡽⣷⢯⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+            ⣿⣇⠀⠀⠀⠡⡀⡑⢀⣢⡾⠋⢀⠄⡀⠈⠉⠈⣧⢸⡆⠀⠀⢀⡽⠋⠉⠉⢸⡁⠀⠀⠀⣿⢾⡯⣿⢾⣧⣀⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀
+            ⣿⡖⠀⠀⠀⠡⡀⠐⠾⠥⣤⣤⣈⡑⠐⠁⢂⠀⡈⠋⠀⠀⣴⠏⠀⠀⠀⠀⠈⠳⣤⣀⡀⣿⣯⣿⠽⠃⡠⠈⡉⠙⠛⠲⠶⠦⣴⢄⡄⠀
+            ⣿⣓⠀⠀⠀⠡⡀⡁⢂⠐⡀⠄⡈⢉⠻⢦⣀⠁⠂⠁⣠⡞⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⣹⠃⠠⠐⠠⠂⡐⠈⠄⡑⢀⠢⠠⢀⠄⡁⠀
+            ⣿⣇⠀⠀⠀⠡⠠⠠⡁⠐⠄⠂⠔⢀⠢⢀⠙⢳⣄⡶⣫⣤⠤⠤⣤⣄⣀⡀⠀⠀⠀⢀⣼⠃⡈⢐⠁⠌⢂⠈⠔⠐⠠⠂⡐⢐⠀⡂⠄⠀
+            ⣿⡖⠀⠀⠀⡑⠐⠄⡐⠁⢌⠐⡁⢐⠀⡂⠔⢀⠉⡡⠠⠀⠄⢂⠠⠀⠌⠙⠳⢦⣄⡼⠁⠄⠨⢀⠌⠂⠄⠊⠠⠑⡈⢐⠀⡂⢁⠐⡀⠀
+            ⣿⣓⠀⠀⠀⠀⠁⠂⠈⠐⠀⠂⠀⠁⠐⠀⠈⠀⠂⠐⠀⠑⠈⠀⠂⠁⠊⠀⠁⠀⠈⠀⠊⠀⠑⠀⠀⠁⠈⠈⠀⠁⠐⠀⠁⠀⠁⠐⠀⠀
+            ⣿⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+            ⣿⢶⢶⢶⢶⢶⢶⢶⢶⢶⢶⢶⢶⢶⡶⣶⢶⡶⣶⢶⢶⢶⢶⢶⢶⢶⢶⢶⢶⢶⡶⣶⢶⢶⢶⢶⢶⡶⣶⢶⡶⣶⢶⡶⣶⢶⡶⡶⣶⢦
+        </pre>
+
+        <h1 class="title">Enter Your Secret Message</h1>
+
+        <form id="userForm" action="userForm">
+            <label for="secret_key">Secret Key</label>
+            <input type="password" id="secret_key" name="secret_key" required>
+
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" required>
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required></textarea>
+
+            <label for="public_toggle">Public Message</label>
+            <input type="checkbox" id="public_toggle" name="secret" value="1">
+
+            <button type="submit">Submit</button>
+        </form>
+        <div id="status" class="hidden"></div>
+    </div>
+    <script>
+        document.getElementById("userForm").addEventListener("submit", async function(event) {
+            event.preventDefault();
+    
+            const formData = new FormData();
+            formData.append("secret_key", document.getElementById("secret_key").value);
+            formData.append("username", document.getElementById("username").value);
+            formData.append("message", document.getElementById("message").value);
+            formData.append("secret", document.getElementById("public_toggle").checked ? "1" : "0");
+    
+            try {
+                const response = await fetch("/api/v2/user/create", {
+                    method: "POST",
+                    body: formData
+                });
+    
+                const result = await response.json();
+                console.log(result);
+                const statusDiv = document.getElementById("status");
+                statusDiv.textContent = result.status;
+                statusDiv.classList.remove("hidden");
+    
+            } catch (error) {
+                console.error("Error:", error);
+                const statusDiv = document.getElementById("status");
+                statusDiv.textContent = "An error occurred.";
+                statusDiv.classList.remove("hidden");
+            }
+        });
+    </script>
+</body>
+</html>

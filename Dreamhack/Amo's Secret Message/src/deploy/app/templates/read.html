@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Read Secret Message</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='create.css') }}">
+</head>
+<body>
+    <div class="container">
+        <pre class="ascii-art">
+            ⣿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⢿⣟
+            ⣾⡧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+            ⣿⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+            ⣿⡖⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+            ⣿⣓⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+            ⣿⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣿⠿⣿⣿⣶⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+            ⣿⡖⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢾⣿⠀⠹⣾⣽⣻⣷⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⣤⣶⣶⣤⠀⠀⠀⠀⠀⠀
+            ⣿⣓⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢿⡿⠀⠀⢻⣞⣷⡽⣿⣦⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣤⣾⢿⣟⣯⠷⠛⣿⡃⠀⠀⠀⠀⠀
+            ⣿⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢿⣇⠀⠀⠈⣿⡷⣻⡷⣻⡷⣿⢿⡿⣶⣶⣦⣤⣠⣼⣿⣟⣽⢯⣿⠋⠀⢰⣿⡇⠀⠀⠀⠀⠀
+            ⣿⡖⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢿⣿⠀⢀⣤⣿⡿⣽⣻⣽⣻⡽⣯⣟⣟⣾⣽⣻⢯⡿⣮⣯⣻⡿⠁⠀⠀⣼⣿⠀⠀⠀⠀⠀⠀
+            ⣿⣓⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢿⣿⢀⣿⣯⢿⣞⣿⡵⣿⡵⣿⣳⣯⣟⣾⣳⣟⣯⣟⡷⣯⣿⣁⠀⠀⢰⣿⠇⠀⠀⠀⠀⠀⠀
+            ⣿⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢹⣿⡿⣿⣝⡿⠾⠷⢿⣳⣟⡿⣺⣗⡿⣺⣗⢿⡮⣿⡽⣾⢽⣿⡄⠀⣾⡟⠀⠀⠀⠀⠀⠀⠀
+            ⣿⡖⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢾⣟⣾⠟⢉⢀⣔⣤⣀⠌⢻⣟⣿⣺⣟⣽⡯⠟⠟⠷⠿⣽⣻⢾⣿⣸⡿⠁⠀⠀⠀⠀⠀⠀⠀
+            ⣿⣓⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢐⣿⣯⢿⡅⢠⣿⣿⣿⣿⣧⡀⣿⣷⡻⣾⠏⣠⣦⣦⣴⡀⢈⠻⣿⣞⣿⠃⠀⠀⠀⠀⠀⠀⠀⠀
+            ⣿⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣔⣿⣽⡿⣆⠘⣿⣿⣿⣻⡿⢠⣿⢷⣻⣿⢰⣿⣿⣿⣿⣷⠀⡘⣿⣞⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀
+            ⣿⡖⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠚⢻⡄⢿⣿⣶⣬⣭⣩⣭⣴⣿⡿⠿⣽⢿⣌⢿⣿⣿⣻⠋⠠⣸⣿⡽⣯⠀⠀⠀⠀⠀⠀⠀⠀⠀
+            ⣿⣓⠀⠀⢀⡀⠀⠀⠀⠀⠀⠀⠀⣠⣶⣾⣧⣸⣿⢾⣯⣟⣿⣫⣿⢞⣿⢾⣟⣟⡿⣷⣦⣵⣦⣶⣿⢿⣯⣿⡧⠄⠀⠀⠀⠀⠀⠀⠀⠀
+            ⣿⣇⠀⠀⠈⡉⠛⠓⠶⠦⣤⣄⣾⢿⣽⡏⠁⠀⠀⠹⣾⣷⣽⣳⣟⣯⢿⡽⣯⣾⡻⡷⣯⢿⣽⣳⣟⡿⠊⠈⠑⠀⠀⠀⠀⠀⠀⠀⠀⠀
+            ⣿⡖⠀⠀⠀⠄⡡⢈⠐⠄⡠⠀⣿⣻⢾⣧⠀⠀⠀⢠⣿⣇⠉⠛⠺⠯⠿⢽⣷⣯⣿⣿⣽⡷⣿⢯⣿⣤⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+            ⣿⣓⠀⠀⠀⢂⠐⠄⠨⡀⠔⢠⡼⠿⣟⣾⡀⣀⡴⣯⠀⠉⠳⣤⡀⠀⣀⢀⣠⡾⠓⠋⠙⣿⡽⣷⢯⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+            ⣿⣇⠀⠀⠀⠡⡀⡑⢀⣢⡾⠋⢀⠄⡀⠈⠉⠈⣧⢸⡆⠀⠀⢀⡽⠋⠉⠉⢸⡁⠀⠀⠀⣿⢾⡯⣿⢾⣧⣀⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀
+            ⣿⡖⠀⠀⠀⠡⡀⠐⠾⠥⣤⣤⣈⡑⠐⠁⢂⠀⡈⠋⠀⠀⣴⠏⠀⠀⠀⠀⠈⠳⣤⣀⡀⣿⣯⣿⠽⠃⡠⠈⡉⠙⠛⠲⠶⠦⣴⢄⡄⠀
+            ⣿⣓⠀⠀⠀⠡⡀⡁⢂⠐⡀⠄⡈⢉⠻⢦⣀⠁⠂⠁⣠⡞⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⣹⠃⠠⠐⠠⠂⡐⠈⠄⡑⢀⠢⠠⢀⠄⡁⠀
+            ⣿⣇⠀⠀⠀⠡⠠⠠⡁⠐⠄⠂⠔⢀⠢⢀⠙⢳⣄⡶⣫⣤⠤⠤⣤⣄⣀⡀⠀⠀⠀⢀⣼⠃⡈⢐⠁⠌⢂⠈⠔⠐⠠⠂⡐⢐⠀⡂⠄⠀
+            ⣿⡖⠀⠀⠀⡑⠐⠄⡐⠁⢌⠐⡁⢐⠀⡂⠔⢀⠉⡡⠠⠀⠄⢂⠠⠀⠌⠙⠳⢦⣄⡼⠁⠄⠨⢀⠌⠂⠄⠊⠠⠑⡈⢐⠀⡂⢁⠐⡀⠀
+            ⣿⣓⠀⠀⠀⠀⠁⠂⠈⠐⠀⠂⠀⠁⠐⠀⠈⠀⠂⠐⠀⠑⠈⠀⠂⠁⠊⠀⠁⠀⠈⠀⠊⠀⠑⠀⠀⠁⠈⠈⠀⠁⠐⠀⠁⠀⠁⠐⠀⠀
+            ⣿⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+            ⣿⢶⢶⢶⢶⢶⢶⢶⢶⢶⢶⢶⢶⢶⡶⣶⢶⡶⣶⢶⢶⢶⢶⢶⢶⢶⢶⢶⢶⢶⡶⣶⢶⢶⢶⢶⢶⡶⣶⢶⡶⣶⢶⡶⣶⢶⡶⡶⣶⢦
+        </pre>
+
+        <h1 class="title">Read Your Secret Message</h1>
+
+        <form id="readForm">
+            <label for="hmac">HMAC</label>
+            <input type="text" id="hmac" name="hmac" required>
+            <button type="submit">Read Message</button>
+        </form>
+        <div id="status" class="hidden"></div>
+    </div>
+
+    <script>
+        document.getElementById("readForm").addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const hmacVal = document.getElementById("hmac").value;
+
+            try {
+                const response = await fetch("/api/v2/user/get?hmac=" + encodeURIComponent(hmacVal), {
+                    method: "GET"
+                });
+                const result = await response.json();
+                const statusDiv = document.getElementById("status");
+                statusDiv.textContent = result.message;
+                statusDiv.classList.remove("hidden");
+            } catch (error) {
+                console.error("Error:", error);
+                const statusDiv = document.getElementById("status");
+                statusDiv.textContent = "An error occurred.";
+                statusDiv.classList.remove("hidden");
+            }
+        });
+    </script>
+</body>
+</html>

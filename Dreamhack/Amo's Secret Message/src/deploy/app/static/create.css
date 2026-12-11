@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+body {
+    background-color: black;
+    color: limegreen;
+    font-family: 'Share Tech Mono', monospace;
+    text-align: center;
+}
+
+.container {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 20px;
+    border: 2px solid limegreen;
+    box-shadow: 0 0 20px limegreen;
+    text-align: center;
+}
+
+.ascii-art {
+    font-size: 10px;
+    color: limegreen;
+    text-shadow: 0 0 10px limegreen, 0 0 20px green;
+}
+
+.title {
+    text-shadow: 0 0 10px limegreen, 0 0 20px green;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+    font-size: 16px;
+}
+
+/* Center align input boxes */
+input[type="text"],
+input[type="password"],
+textarea {
+    width: 80%;
+    padding: 10px;
+    margin: 10px auto;
+    display: block;
+    background-color: black;
+    border: 1px solid limegreen;
+    color: limegreen;
+    font-family: inherit;
+    text-align: center;
+}
+
+/* Checkbox container: place "Public Message" label on the left and checkbox on the right */
+.checkbox-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+input[type="checkbox"] {
+    width: auto;
+}
+
+button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: darkgreen;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: limegreen;
+    color: black;
+}
+
+.hidden {
+    display: none;
+}
+
+#status {
+    margin-top: 20px;
+    padding: 10px;
+    border: 1px solid limegreen;
+    background-color: black;
+    box-shadow: 0 0 10px limegreen;
+}
