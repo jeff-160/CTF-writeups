@@ -1,0 +1,186 @@
+body {
+  background: #f6f8fb;
+  color: #20242a;
+}
+
+.navbar {
+  border-bottom: 1px solid #dfe5ec;
+}
+
+#goMain,
+.login,
+.logout {
+  cursor: pointer;
+}
+
+#goMain:hover,
+.login:hover,
+.logout:hover {
+  color: #0a8278 !important;
+}
+
+.app-shell {
+  min-height: calc(100vh - 58px);
+  padding: 40px 18px;
+}
+
+.login-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 150px);
+}
+
+.login-panel,
+.profile-panel,
+.response-panel {
+  background: #fff;
+  border: 1px solid #dfe5ec;
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgba(20, 32, 45, 0.08);
+}
+
+.login-panel {
+  width: min(440px, 100%);
+  padding: 34px;
+}
+
+.login-panel h1,
+.profile-panel h1,
+.response-panel h2 {
+  color: #1d2935;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin-bottom: 8px;
+}
+
+.login-panel h1 {
+  font-size: 2rem;
+}
+
+.response-panel h2 {
+  font-size: 1.35rem;
+}
+
+.eyebrow {
+  color: #4f70ce;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.muted-copy {
+  color: #66727f;
+  margin-bottom: 24px;
+}
+
+.console-layout {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  margin: 0 auto;
+  max-width: 1180px;
+}
+
+.profile-panel,
+.response-panel {
+  padding: 24px;
+}
+
+.panel-heading {
+  align-items: flex-start;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.panel-heading.compact {
+  margin-bottom: 14px;
+}
+
+.meta-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0 0 18px;
+}
+
+.meta-grid div {
+  background: #f6f8fb;
+  border: 1px solid #e6ebf1;
+  border-radius: 6px;
+  min-width: 0;
+  padding: 12px;
+}
+
+.meta-grid dt,
+.url-box span {
+  color: #6d7783;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+}
+
+.meta-grid dd {
+  color: #212832;
+  font-family: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.88rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.url-box {
+  border-top: 1px solid #e6ebf1;
+  padding-top: 16px;
+}
+
+.url-box code,
+.response-box {
+  color: #25313e;
+  font-family: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.url-box code {
+  display: block;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.response-box {
+  background: #111820;
+  border-radius: 8px;
+  color: #dfe7ef;
+  margin: 0;
+  min-height: 320px;
+  overflow: auto;
+  padding: 16px;
+  white-space: pre-wrap;
+}
+
+.response-box code {
+  color: inherit;
+}
+
+.btn:focus {
+  box-shadow: none;
+  outline: none;
+}
+
+@media (max-width: 860px) {
+  .app-shell {
+    padding: 24px 12px;
+  }
+
+  .console-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .meta-grid {
+    grid-template-columns: 1fr;
+  }
+}

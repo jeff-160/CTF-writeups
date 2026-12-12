@@ -1,0 +1,91 @@
+<%- include('./component/header') %>
+<%- include('./component/navbar') %>
+
+<main class="app-shell">
+  <% if(logined === false) { %>
+    <section class="login-stage">
+      <div class="login-panel">
+        <p class="eyebrow">Profile Gateway</p>
+        <h1>First-App</h1>
+        <p class="muted-copy">Create a profile session to reach the internal preview service.</p>
+        <% if(e) { %>
+          <div class="alert alert-danger" role="alert"><%= e %></div>
+        <% } %>
+        <button type="button" class="btn btn-primary login">Login</button>
+      </div>
+    </section>
+
+    <div class="modal fade" id="loginModal" tabindex="-1" role="dialog" aria-labelledby="loginModalTitle" aria-hidden="true">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="loginModalTitle">Login / Register</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <form method="post" action="/login" id="loginForm">
+              <div class="form-group">
+                <input type="text" class="form-control" id="inputUsername" placeholder="username" name="username" required>
+              </div>
+              <div class="form-group">
+                <input type="email" class="form-control" id="inputEmail" placeholder="email" name="email" required>
+              </div>
+              <div class="form-group">
+                <input type="password" class="form-control" id="inputPW" placeholder="password" name="password" required>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-primary" id="loginBtn">Login</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% } else { %>
+    <section class="console-layout">
+      <div class="profile-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Session</p>
+            <h1><%= u.name %></h1>
+          </div>
+          <a class="btn btn-outline-primary btn-sm" href="/flag">Flag</a>
+        </div>
+
+        <% if(e) { %>
+          <div class="alert alert-danger" role="alert"><%= e %></div>
+        <% } %>
+
+        <dl class="meta-grid">
+          <div>
+            <dt>Email</dt>
+            <dd><%= u.email %></dd>
+          </div>
+          <div>
+            <dt>Render</dt>
+            <dd><%= u.profile && u.profile.isRender ? "enabled" : "disabled" %></dd>
+          </div>
+        </dl>
+
+        <div class="url-box">
+          <span>Profile Source</span>
+          <code>stored internally</code>
+        </div>
+      </div>
+
+      <div class="response-panel">
+        <div class="panel-heading compact">
+          <div>
+            <p class="eyebrow">Preview</p>
+            <h2>Fetch Response</h2>
+          </div>
+        </div>
+        <pre class="response-box"><code><%= r %></code></pre>
+      </div>
+    </section>
+  <% } %>
+</main>
+
+<%- include('./component/footer') %>

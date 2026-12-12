@@ -1,0 +1,17 @@
+{
+  "name": "raw-splitter",
+  "version": "2.0.0",
+  "description": "Raw socket profile fetch challenge",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0"
+  }
+}
