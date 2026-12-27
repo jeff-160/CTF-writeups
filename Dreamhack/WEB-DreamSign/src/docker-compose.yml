@@ -1,0 +1,24 @@
+services:
+  mysql:
+    image: mysql:8.0.25
+    command: mysqld --default-authentication-plugin=mysql_native_password
+    environment:
+      MYSQL_DATABASE: django
+      MYSQL_ROOT_HOST: '%'
+      MYSQL_ROOT_PASSWORD: password
+
+  redis:
+    image: redis:6.2.4
+  
+  web:
+    build:
+      context: ./deploy
+    container_name: dreamsign
+    depends_on:
+      - mysql
+      - redis
+    links:
+      - redis
+      - mysql
+    ports:
+      - "8000:8000"
