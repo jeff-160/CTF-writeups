@@ -1,0 +1,31 @@
+services:
+  mysql:
+    image: mysql:latest
+    container_name: mysql
+    environment:
+      - MYSQL_ALLOW_EMPTY_PASSWORD=yes
+    ports:
+      - "3306:3306"
+    networks:
+      - photofolio_network
+
+  redis:
+    build: ./redis
+    container_name: redis
+    ports:
+      - "6379:6379"
+    networks:
+      - photofolio_network
+
+  photofolio_backend:
+    container_name: photofolio_backend
+    build: ./photofolio_backend
+    networks:
+      - photofolio_network
+    ports:
+      - 3000:3000
+
+networks:
+  photofolio_network:
+    driver: bridge
+

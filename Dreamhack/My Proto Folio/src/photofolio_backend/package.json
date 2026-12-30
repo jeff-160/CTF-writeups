@@ -1,0 +1,38 @@
+{
+  "name": "photofolio_backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.ts",
+  "type": "module",
+  "scripts": {
+    "start": "node dist/index.js",
+    "dev": "nodemon --require dotenv/config --exec node --loader ts-node/esm index.ts",
+    "build": "tsc"
+  },
+  "author": "devdori",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.7.7",
+    "class-transformer": "0.2.3",
+    "class-validator": "0.13.2",
+    "crypto": "^1.0.1",
+    "dotenv": "^16.0.3",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.11.3",
+    "redis": "^4.7.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/jsonwebtoken": "^9.0.7",
+    "@types/mysql": "^2.15.21",
+    "@types/node": "^18.14.6",
+    "concurrently": "^7.6.0",
+    "nodemon": "^3.1.7",
+    "rimraf": "^6.0.1",
+    "ts-node": "^10.9.2",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^4.9.5"
+  }
+}
