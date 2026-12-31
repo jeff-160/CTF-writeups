@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="htmx-config"
+      content='{
+        "inlineScriptNonce":"<%= nonce %>",
+        "inlineStyleNonce":"<%= nonce %>"
+      }'
+    />
+    <title>Baby HTMX</title>
+
+    <% if (isProd) { %>
+      <link rel="stylesheet" href="/style.css" />
+    <% } %>
+  </head>
+  <body>
+    <nav class="navbar" role="navigation" aria-label="main navigation">
+      <div class="navbar-brand">
+        <a class="navbar-item" href="/">
+          <span class="is-size-4 is-family-monospace has-text-weight-bold">
+            memo
+          </span>
+        </a>
+      </div>
+    </nav>
+    <main class="container">
+      <% if (memo) { %>
+        <div id="card" class="card">
+          <div class="card-content" disable-scripting>
+            <%- memo %>
+          </div>
+          <footer class="card-footer">
+            <p class="card-footer-item">
+              <a
+                href="#"
+                _="
+                  on click
+                    halt the event's default
+                    set text to the innerText of the first <.card-content/>
+                    if navigator.clipboard then
+                      writeText(text) into the navigator's clipboard
+                      put 'Copied!' into me
+                      wait for 2s then put 'Copy' into me
+                    else
+                      call window.prompt('Copy to clipboard: Ctrl+C', text)
+                    end
+                  end
+                "
+              >
+                Copy
+              </a>
+            </p>
+            <p class="card-footer-item">
+              <a
+                href="#"
+                _="
+                  on click
+                    halt the event's default
+                    make a URLSearchParams from the location's search called searchParams
+                    call searchParams.set('mode', 'raw')
+                    set printUrl to the location's origin
+                    append location's pathname to printUrl
+                    append '?' to printUrl
+                    append searchParams.toString() to printUrl
+                    set printTarget to window.open(printUrl)
+                    call print() of printTarget's window
+                  end
+                "
+              >
+                Print
+              </a>
+            </p>
+            <p class="card-footer-item">
+              <a
+                class="has-text-danger"
+                _="
+                  on click
+                    halt the event's default
+                    fetch `/check?url=${encodeURIComponent(location.href)}` then
+                      put 'Reported!' into me
+                      wait for 2s then put 'Report' into me
+                  end
+                "
+              >
+                Report
+              </a>
+            </p>
+          </footer>
+        </div>
+      <% } else { %>
+        <div id="card" class="card">
+          <div class="card-content">
+            <form
+              _="
+                on submit
+                  halt the event's default
+
+                  set shareData to {memo: event.target.message.value}
+                  set serializedData to btoa(JSON.stringify(shareData))
+                  set searchString to '?share='
+                  append encodeURIComponent(serializedData) to searchString
+
+                  set swapTarget to closest #card then
+                  set @hx-get of swapTarget to `/${searchString}`
+                  set @hx-push-url of swapTarget to `/${searchString}`
+                  set @hx-select of swapTarget to '#card'
+                  set @hx-trigger of swapTarget to 'submit'
+                  set @hx-swap of swapTarget to 'outerHTML'
+                  then call htmx.process(swapTarget)
+                end
+              "
+            >
+              <div class="field">
+                <label class="label">Message</label>
+                <div class="control">
+                  <textarea class="textarea" placeholder="Textarea" name="message"></textarea>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="control">
+                  <label class="checkbox">
+                    <input type="checkbox" required>
+                    I agree to the <a href="#">terms and conditions</a>
+                  </label>
+                </div>
+              </div>
+
+              <div class="field is-grouped">
+                <div class="control">
+                  <button class="button is-link" type="submit">Write</button>
+                </div>
+              </div>       
+            </form>
+          </div>
+        </div>
+      <% } %>
+    </main>
+    <% if (isProd) { %>
+      <script type="module" src="/baby-htmx.iife.js"></script>
+    <% } else { %>
+      <script type="module" src="/main.js"></script>
+    <% } %>
+  </body>
+</html>
